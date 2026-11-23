@@ -1,0 +1,15 @@
+{
+  "title": "[How I ... (first person, says where it is going)]",
+  "why": "[1-2 sentences citing the real signal: the lane rank, the format, the bookmark]",
+  "source": { "kind": "bank", "id": "[bank id]", "title": "[the bank entry]" },
+  "questions": [
+    "[A specific moment: when, where, what happened?]",
+    "[How did it feel at the time?]",
+    "[What did you tell yourself then?]",
+    "[What do you believe about it now?]",
+    "[What would you say to a CEO going through it?]",
+    "[Finish the sentence: the part I would never hand over is...]"
+  ],
+  "nudge": "[One short line on how to open or end]",
+  "filmed": ""
+}
