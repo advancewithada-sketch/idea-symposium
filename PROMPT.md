@@ -12,26 +12,26 @@ Jobs 2 and 3 run as a single scheduled task: paste the job 2 block and the job 3
 One way only, sheet to board. If the sheet looks cleared, it refuses to touch anything and tells you.
 
 ```
-Keep [YOUR IDEA BOARD] in sync with your idea bank Google Sheet "[YOUR SHEET NAME]" (fileId [YOUR SHEET FILE ID]). One-way only: sheet to board. NEVER write to, edit, clear or replace the Google Sheet. Never post anywhere, never email anyone, never message anyone. Only touch the board's "ideas" collection and its "settings/sync" doc; nothing else. Run quietly: if nothing changed, end without notifying.
+Keep [YOUR IDEA BOARD] in sync with your idea bank Google Sheet "[YOUR SHEET NAME]" (fileId [YOUR SHEET FILE ID]). One-way only: sheet to board. NEVER write to, edit, clear or replace the Google Sheet. Never post anywhere, never email anyone, never message anyone. Only touch the board's "sym_ideas" collection and its "settings/sym_sync" doc; nothing else. Run quietly: if nothing changed, end without notifying.
 
 1. Read the sheet: Google Drive download_file_content with exportMimeType "text/csv" (the result is saved to a file; parse it with python's csv module, never by eye). Columns: Title, Content Summary, Angles, Category, Tags, Times Used, Last Used, Source, Embed URL. Skip rows with an empty Title.
 
-2. Read the board: list every doc in the "ideas" collection, and get the "settings/sync" doc (note its version).
+2. Read the board: list every doc in the "sym_ideas" collection, and get the "settings/sym_sync" doc (note its version).
 
 3. Each sheet row's key = first 12 hex chars of sha1(Title.strip() + "|" + first 200 chars of Content Summary). Board docs that came from the sheet have origin "sheet" and that key in "sheet_key"; their doc id is "i-" + key.
 
-4. SAFETY CHECK FIRST: count board docs with origin "sheet" (S) and valid sheet rows (R). If R is 0, or R < 0.6 x S, the sheet has probably been cleared or truncated. Then DO NOT change any idea. Only update settings/sync (pin its version): {"last_check": now ISO, "warning": "Sheet looks cleared: <R> rows vs <S> on the board. Ideas kept safe here."} and send me one push notification: "Your idea bank sheet looks cleared (<R> rows, the board still has <S>). Nothing was deleted from the board. Check the sheet's Version history to see what cleared it." Then stop.
+4. SAFETY CHECK FIRST: count board docs with origin "sheet" (S) and valid sheet rows (R). If R is 0, or R < 0.6 x S, the sheet has probably been cleared or truncated. Then DO NOT change any idea. Only update settings/sym_sync (pin its version): {"last_check": now ISO, "warning": "Sheet looks cleared: <R> rows vs <S> on the board. Ideas kept safe here."} and send me one push notification: "Your idea bank sheet looks cleared (<R> rows, the board still has <S>). Nothing was deleted from the board. Check the sheet's Version history to see what cleared it." Then stop.
 
 5. Otherwise sync:
-   - NEW rows (key not on the board): set doc "i-<key>" in "ideas" with {n: <row number, 1-based>, title, summary, angles, category, tags, used: Times Used as int (0 if blank), last_used, source, embed, status: "raw", notes: "", origin: "sheet", added: now ISO, sheet_key: key}.
+   - NEW rows (key not on the board): set doc "i-<key>" in "sym_ideas" with {n: <row number, 1-based>, title, summary, angles, category, tags, used: Times Used as int (0 if blank), last_used, source, embed, status: "raw", notes: "", origin: "sheet", added: now ISO, sheet_key: key}.
    - EXISTING rows whose sheet fields changed: update (pin the listed version) ONLY the sheet fields {n, title, summary, angles, category, tags, used, last_used, source, embed}. Never touch status, notes, origin or added: those are mine.
    - Rows removed from the sheet: never delete them from the board. Leave them.
    - Ideas with any origin other than "sheet" are mine; never modify them.
    Use batch writes (max 50 per batch). On a version conflict, re-list and redo only the failed docs once.
 
-6. Update settings/sync (pin its version): {"last_sync": now ISO, "last_check": now ISO, "sheet_rows": R, "sheet_id": "[YOUR SHEET FILE ID]", "warning": "", "note": "<n> new, <m> updated"}.
+6. Update settings/sym_sync (pin its version): {"last_sync": now ISO, "last_check": now ISO, "sheet_rows": R, "sheet_id": "[YOUR SHEET FILE ID]", "warning": "", "note": "<n> new, <m> updated"}.
 
-7. If the Google Drive connector is unavailable or the read fails, set settings/sync "warning" to "Couldn't read the sheet on <date>: <reason>" and send one push notification saying the sync couldn't read the sheet and which connector needs attention. Otherwise only notify when the safety check in step 4 tripped.
+7. If the Google Drive connector is unavailable or the read fails, set settings/sym_sync "warning" to "Couldn't read the sheet on <date>: <reason>" and send one push notification saying the sync couldn't read the sheet and which connector needs attention. Otherwise only notify when the safety check in step 4 tripped.
 
 End with a one-line summary (e.g. "3 new, 1 updated" or "No changes").
 ```

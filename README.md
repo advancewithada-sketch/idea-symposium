@@ -15,7 +15,11 @@ On schedule, the jobs keep it fed: the sheet syncs in twice a day, your Instagra
 
 It never writes an idea. You decide what's the same idea, which hook wins and what's worth saying.
 
-The Bank view itself (the grouping, the overlap flags, the timing marks) is part of the dashboard and is not in this repo. The jobs that feed it are. The prompts for every job are in [`PROMPT.md`](PROMPT.md). Each feature, and how to change it, is in [`FEATURES.md`](FEATURES.md).
+The Bank view itself (the grouping, the overlap flags, the timing marks) is in Marketing HQ, below. The prompts for every job are in [`PROMPT.md`](PROMPT.md). Each feature, and how to change it, is in [`FEATURES.md`](FEATURES.md).
+
+## The dashboard: Marketing HQ
+
+This agent reports into one section of **Marketing HQ**, a single dashboard where all of the marketing agents land. The whole dashboard is free in its own repo: [marketing-hq](https://github.com/advancewithada-sketch/marketing-hq). Open it locally to see every section with sample data, or publish it as a Claude artifact with a database and point this agent at it.
 
 ## Features
 
@@ -87,3 +91,5 @@ Hit Run now on each task. Read the sheet sync's settings doc, the first week of 
 ## Shared as-is
 
 These are the jobs as they run for one Fractional COO, with every personal detail taken out. No support, no roadmap. Fork it and make it yours.
+
+Made by Ada from [theoptimized.ceo](https://www.theoptimized.ceo).
