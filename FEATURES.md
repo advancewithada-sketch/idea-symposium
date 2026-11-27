@@ -21,7 +21,7 @@ The jobs live in [`PROMPT.md`](PROMPT.md), one section each. Change the words an
 **How to change it.** The "in season" mark is part of the dashboard and is not in this repo. "Trending" comes from job 4:
 - Job 4, step 2 and the script: `trends.py` compares the first and last month of the past 90 days. Rising means the last month is more than 20 percent above the first; falling means more than 20 percent below. Change the 1.2 and 0.8 in `trends.py` to loosen or tighten that.
 - Job 4, step 1: change the topic list to change what gets checked at all.
-- Job 4, step 4: change "at most 20 live items per brand" to keep more or fewer.
+- Job 4, step 4: change "at most 20 live items" to keep more or fewer.
 - Turn it off: delete the job 4 task.
 
 ## Scores your Instagram numbers every night

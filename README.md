@@ -41,8 +41,8 @@ The Bank view itself (the grouping, the overlap flags, the timing marks) is part
 | 1. Sheet sync | Twice a day | Copies new and changed rows from your idea sheet into the bank, one way only. Each idea carries a stable key, so edits land on the right card. |
 | 2. Nightly Instagram scoring | Every night | Snapshots each post once its numbers have settled, then ranks your lanes and formats by saves plus shares per post, then views. |
 | 3. Sunday picker | Sunday, inside the nightly task | Picks the week's videos from your bank with a reason for each, adds six voice-note questions to every video, and lays the week on your calendar. |
-| 4. Trending on Google | Sundays | Pulls Google autocomplete for your starting phrases, checks each search in Google Trends, and refreshes a "Trending on Google" list per brand with direction and numbers. |
-| 5. Video schedule check | Twice a day | Moves video cards to Scheduled or Posted from the posting schedule on each card, checked against Instagram and your YouTube channels' public feeds. |
+| 4. Trending on Google | Sundays | Pulls Google autocomplete for your starting phrases, checks each search in Google Trends, and refreshes a "Trending on Google" list with direction and numbers. |
+| 5. Video schedule check | Twice a day | Moves video cards to Scheduled or Posted from the posting schedule on each card, checked against Instagram and your YouTube channel's public feed. |
 
 ## What stays yours
 
@@ -87,5 +87,3 @@ Hit Run now on each task. Read the sheet sync's settings doc, the first week of 
 ## Shared as-is
 
 These are the jobs as they run for one Fractional COO, with every personal detail taken out. No support, no roadmap. Fork it and make it yours.
-
-Made by Ada, Fractional COO, at [The Optimized CEO](https://www.theoptimized.ceo). I build the backend your business actually runs on.
