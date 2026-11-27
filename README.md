@@ -17,6 +17,22 @@ It never writes an idea. You decide what's the same idea, which hook wins and wh
 
 The Bank view itself (the grouping, the overlap flags, the timing marks) is in Marketing HQ, below. The prompts for every job are in [`PROMPT.md`](PROMPT.md). Each feature, and how to change it, is in [`FEATURES.md`](FEATURES.md).
 
+## Do this first
+
+Before you build anything, open your idea sheet and add ONE idea of your own, in your own words. The first sync will have something real to bring in, and you'll watch your idea land in the bank.
+
+## Keep your ideas in a sheet you own
+
+Make a Google Sheet (or an Excel file) the home for your ideas, and let the dashboard copy from it. It's the safer setup, for security reasons:
+
+- The sync only reads. It copies new and changed rows into your bank and never writes back, so no agent can edit, clear or delete your ideas.
+- If the sheet ever looks emptied, the sync stops and tells you, instead of wiping your bank to match.
+- Google Sheets and Excel both keep version history, so any change can be rolled back.
+- You decide who can open it with the sheet's own sharing settings. The agent only needs to read it.
+- Your ideas aren't locked inside any one tool. If you ever stop using the dashboard, the sheet is still yours, exactly as you left it.
+
+The prompt reads a Google Sheet out of the box. If you live in Excel, keep the file in Google Drive, or change the first step of job 1 to read it from wherever it lives.
+
 ## The dashboard: Marketing HQ
 
 This agent reports into one section of **Marketing HQ**, a single dashboard where all of the marketing agents land. The whole dashboard is free in its own repo: [marketing-hq](https://github.com/advancewithada-sketch/marketing-hq). Open it locally to see every section with sample data, or publish it as a Claude artifact with a database and point this agent at it.
